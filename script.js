@@ -89,6 +89,108 @@ document.querySelectorAll('.nav-links a').forEach((link) => {
   }
 });
 
+// ---------- Hero architecture diagram ----------
+const heroDiagram = document.querySelector('.hero-architecture');
+
+if (heroDiagram) {
+  const pulseMotion = heroDiagram.querySelector('#hero-architecture-pulse-motion');
+  const nodes = [...heroDiagram.querySelectorAll('.hero-node')];
+  const connectors = [...heroDiagram.querySelectorAll('.hero-connector')];
+  const connectedPaths = {
+    app: ['app-backend'],
+    backend: ['app-backend', 'backend-branch', 'backend-admin', 'backend-ai'],
+    admin: ['backend-branch', 'backend-admin'],
+    ai: ['backend-branch', 'backend-ai']
+  };
+  let hoveredNode = null;
+  let focusedNode = null;
+  let activeNode = null;
+  let introComplete = false;
+  let pulseStarted = false;
+  let pulseHideTimer = 0;
+  let pulseStopTimer = 0;
+  let pulseRun = 0;
+
+  function replayDiagramPulse() {
+    if (prefersReducedMotion || !introComplete) return;
+    const currentRun = ++pulseRun;
+    window.clearTimeout(pulseHideTimer);
+    window.clearTimeout(pulseStopTimer);
+    heroDiagram.classList.remove('is-pulsing');
+    heroDiagram.classList.remove('has-travel-pulse');
+    if (pulseStarted && pulseMotion && typeof pulseMotion.endElement === 'function') {
+      pulseMotion.endElement();
+    }
+
+    window.requestAnimationFrame(() => {
+      if (currentRun !== pulseRun) return;
+      heroDiagram.classList.add('is-pulsing', 'has-travel-pulse');
+      if (pulseMotion && typeof pulseMotion.beginElement === 'function') {
+        pulseMotion.beginElement();
+        pulseStarted = true;
+      }
+      pulseHideTimer = window.setTimeout(() => {
+        heroDiagram.classList.remove('has-travel-pulse');
+      }, 2200);
+      pulseStopTimer = window.setTimeout(() => {
+        heroDiagram.classList.remove('is-pulsing');
+      }, 3300);
+    });
+  }
+
+  function setActiveDiagramNode(nextNode) {
+    if (nextNode === activeNode) return;
+    activeNode = nextNode;
+
+    nodes.forEach((node) => node.classList.toggle('is-active', node === activeNode));
+    connectors.forEach((connector) => {
+      connector.classList.toggle(
+        'is-highlighted',
+        Boolean(activeNode && connectedPaths[activeNode.dataset.node].includes(connector.dataset.connection))
+      );
+    });
+
+    if (nextNode) replayDiagramPulse();
+  }
+
+  if (!prefersReducedMotion) {
+    heroDiagram.classList.add('is-animating');
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        heroDiagram.classList.add('is-intro');
+        window.setTimeout(() => {
+          introComplete = true;
+          replayDiagramPulse();
+        }, 1100);
+      });
+    });
+  }
+
+  nodes.forEach((node) => {
+    node.addEventListener('pointerenter', () => {
+      hoveredNode = node;
+      setActiveDiagramNode(node);
+    });
+
+    node.addEventListener('pointerleave', () => {
+      hoveredNode = null;
+      setActiveDiagramNode(focusedNode);
+    });
+
+    node.addEventListener('focus', () => {
+      focusedNode = node;
+      setActiveDiagramNode(node);
+    });
+
+    node.addEventListener('blur', (event) => {
+      focusedNode = event.relatedTarget instanceof Element
+        ? event.relatedTarget.closest('.hero-node')
+        : null;
+      setActiveDiagramNode(focusedNode || hoveredNode);
+    });
+  });
+}
+
 const handleMouseMove = (e) => {
   const target = e.currentTarget;
   const rect = target.getBoundingClientRect();

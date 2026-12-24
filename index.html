@@ -57,27 +57,86 @@
   <main>
 
     <!-- ============ HERO ============ -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="blueprint-grid" aria-hidden="true"></div>
       <div class="hero-content">
-        <span class="eyebrow">Mobile App Developer</span>
-        <h1>Muhammad Saad<br><span class="accent">Jamal</span></h1>
-        <p class="hero-role"><span id="role-text"></span><span class="cursor" aria-hidden="true"></span></p>
-        <p class="lede">
-          I build production-grade, full-stack mobile ecosystems — architecture, backend, operational tooling and AI
-          integrations that makes an app usable by real people, not just a portfolio piece.
-        </p>
+        <div class="hero-copy">
+          <span class="eyebrow">Mobile App Developer</span>
+          <h1 id="hero-title">Muhammad Saad<br><span class="accent">Jamal</span></h1>
+          <p class="hero-role"><span id="role-text"></span><span class="cursor" aria-hidden="true"></span></p>
+          <p class="lede">
+            I build production-grade, full-stack mobile ecosystems — architecture, backend, operational tooling and AI
+            integrations that make an app usable by real people, not just a portfolio piece.
+          </p>
 
-        <div class="status-strip">
-          <span class="status-chip"><span class="dot"></span> Open to remote work</span>
-          <span class="status-chip">4 internships shipped</span>
-          <span class="status-chip">B.S. Applied Computing — in progress</span>
+          <div class="status-strip">
+            <span class="status-chip"><span class="dot"></span> Open to remote work</span>
+            <span class="status-chip">4 internships shipped</span>
+            <span class="status-chip">B.S. Applied Computing — in progress</span>
+          </div>
+
+          <div class="btn-row">
+            <a href="assets/Muhammad Saad Jamal Resume.pdf" class="btn btn-primary" download>↓ Download Resume</a>
+            <a href="/projects" class="btn btn-outline">View Projects</a>
+            <a href="/contact" class="btn btn-outline">Get In Touch</a>
+          </div>
         </div>
 
-        <div class="btn-row">
-          <a href="assets/Muhammad Saad Jamal Resume.pdf" class="btn btn-primary" download>↓ Download Resume</a>
-          <a href="/projects" class="btn btn-outline">View Projects</a>
-          <a href="/contact" class="btn btn-outline">Get In Touch</a>
+        <div class="hero-architecture" role="group" aria-label="Connected app layers">
+          <svg class="hero-architecture-wires" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="hero-connector" data-connection="app-backend" d="M 300 100 V 300" pathLength="1"></path>
+            <path class="hero-connector" data-connection="backend-branch" d="M 300 300 V 400" pathLength="1"></path>
+            <path class="hero-connector" data-connection="backend-admin" d="M 300 400 L 150 500" pathLength="1"></path>
+            <path class="hero-connector" data-connection="backend-ai" d="M 300 400 L 450 500" pathLength="1"></path>
+            <circle class="hero-travel-pulse" r="7">
+              <animateMotion id="hero-architecture-pulse-motion" path="M 300 100 V 300 V 400 L 150 500 L 300 400 L 450 500" dur="1.1s" repeatCount="2" begin="indefinite" fill="remove" calcMode="paced"></animateMotion>
+            </circle>
+          </svg>
+
+          <div class="hero-node hero-node--app" data-node="app" tabindex="0" role="group" aria-labelledby="hero-layer-app-title hero-layer-app-description">
+            <svg class="hero-node-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
+              <path d="M10 5.5h4M10.5 18.5h3"></path>
+            </svg>
+            <div class="hero-node-copy">
+              <h2 id="hero-layer-app-title">Mobile app</h2>
+              <p id="hero-layer-app-description">Flutter, Android and iOS</p>
+            </div>
+          </div>
+
+          <div class="hero-node hero-node--backend" data-node="backend" tabindex="0" role="group" aria-labelledby="hero-layer-backend-title hero-layer-backend-description">
+            <svg class="hero-node-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="6" rx="1.5"></rect>
+              <rect x="3" y="14" width="18" height="6" rx="1.5"></rect>
+              <path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"></path>
+            </svg>
+            <div class="hero-node-copy">
+              <h2 id="hero-layer-backend-title">Backend</h2>
+              <p id="hero-layer-backend-description">Firebase, roles and access</p>
+            </div>
+          </div>
+
+          <div class="hero-node hero-node--admin" data-node="admin" tabindex="0" role="group" aria-labelledby="hero-layer-admin-title hero-layer-admin-description">
+            <svg class="hero-node-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M3 9h18M7 13h4M7 16h7"></path>
+            </svg>
+            <div class="hero-node-copy">
+              <h2 id="hero-layer-admin-title">Admin panel</h2>
+              <p id="hero-layer-admin-description">Data and daily work</p>
+            </div>
+          </div>
+
+          <div class="hero-node hero-node--ai" data-node="ai" tabindex="0" role="group" aria-labelledby="hero-layer-ai-title hero-layer-ai-description">
+            <svg class="hero-node-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m12 2.5 2.4 6.7 7.1 2.8-7.1 2.5-2.4 7-2.5-7-7-2.5 7-2.8L12 2.5Z"></path>
+              <path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"></path>
+            </svg>
+            <div class="hero-node-copy">
+              <h2 id="hero-layer-ai-title">AI features</h2>
+              <p id="hero-layer-ai-description">Chatbots and assistants</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
