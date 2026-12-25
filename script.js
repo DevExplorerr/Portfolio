@@ -21,10 +21,10 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 const roleEl = document.getElementById('role-text');
 
 const roles = [
-  'Building Production-Grade Mobile Apps',
-  'Clean Architecture & Firebase',
-  'Full-Stack Flutter Ecosystems',
-  'Open to Remote Opportunities'
+  'I build mobile apps with Flutter',
+  'Firebase and Node.js backends',
+  'AI features inside real apps',
+  'Open to remote work'
 ];
 
 if (roleEl) {
