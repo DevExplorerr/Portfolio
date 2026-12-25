@@ -1251,11 +1251,13 @@ section {
 @media (max-width: 860px) {
   .two-col {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 24px;
   }
 }
 
 .looking-for-box {
+  align-self: start;
+  height: fit-content;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1263,6 +1265,7 @@ section {
 }
 
 .looking-for-box .spec-label {
+  display: block;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--accent-bright);
@@ -1287,6 +1290,46 @@ section {
   position: absolute;
   left: 0;
   color: var(--accent-bright);
+}
+
+@media (max-width: 640px) {
+  .about-main > section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .about-main > section:first-of-type {
+    padding-top: 56px;
+  }
+
+  .about-main .two-col,
+  .about-main .wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .about-main .section-head {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .looking-for-box {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .looking-for-box .spec-label {
+    margin-bottom: 12px;
+  }
+
+  .looking-for-box li {
+    line-height: 1.55;
+    margin-bottom: 8px;
+  }
+
+  .looking-for-box li:last-child {
+    margin-bottom: 0;
+  }
 }
 
 /* =========================================================
