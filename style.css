@@ -1981,8 +1981,7 @@ html.projects-page.project-dialog-open {
 .projects-page .project-card--featured {
   display: grid;
   grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
-  grid-auto-rows: min-content;
-  align-content: center;
+  grid-template-rows: repeat(7, auto) minmax(auto, 1fr);
   align-items: center;
   column-gap: 28px;
   row-gap: 10px;
@@ -2069,14 +2068,6 @@ html.projects-page.project-dialog-open {
   text-wrap: balance;
 }
 
-.projects-page .project-card--compact > .spec-label:last-of-type {
-  margin-top: auto;
-}
-
-.projects-page .project-card--compact .project-links {
-  margin-top: 18px;
-}
-
 .projects-page .project-image-trigger {
   display: block;
   width: 100%;
@@ -2128,6 +2119,7 @@ html.projects-page.project-dialog-open {
   flex-wrap: wrap;
   gap: 8px;
   margin: 0;
+  margin-bottom: 24px;
   padding: 0;
   list-style: none;
 }
@@ -2181,8 +2173,20 @@ html.projects-page.project-dialog-open {
   border-top: 1px solid var(--border);
 }
 
+.projects-page .project-card .spec-list li:last-child {
+  margin-bottom: 0;
+}
+
+.projects-page .project-card .spec-list + .spec-label {
+  margin-top: 24px;
+}
+
 .projects-page .project-card--featured > .project-desc + .spec-label {
   margin-top: 10px;
+}
+
+.projects-page .project-card--featured .spec-list + .spec-label {
+  margin-top: 14px;
 }
 
 .projects-page .project-links {
@@ -2191,10 +2195,11 @@ html.projects-page.project-dialog-open {
 
 .projects-page .project-card .project-links {
   width: 100%;
+  margin-top: auto;
 }
 
 .projects-page .project-card--featured > .project-links {
-  margin-top: 8px;
+  margin-top: auto;
 }
 
 .projects-page .project-card .project-links a {
@@ -2313,6 +2318,7 @@ html.projects-page.project-dialog-open {
 @media (max-width: 900px) {
   .projects-page .project-card--featured {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     align-content: start;
     row-gap: 12px;
   }
@@ -2332,8 +2338,8 @@ html.projects-page.project-dialog-open {
     margin-top: 8px;
   }
 
-  .projects-page .project-card--featured > .project-links {
-    margin-top: 6px;
+  .projects-page .project-card--featured .spec-list + .spec-label {
+    margin-top: 12px;
   }
 
   .projects-page .project-card--doctor .project-links {
