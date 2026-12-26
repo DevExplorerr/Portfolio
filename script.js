@@ -354,6 +354,7 @@ const transitionLinks = document.querySelectorAll('a[href^="/"]');
 if (!prefersReducedMotion) {
   transitionLinks.forEach(link => {
     link.addEventListener('click', (e) => {
+      if (link.closest('.not-found-page')) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       if (link.target === '_blank') return;
 
@@ -393,4 +394,168 @@ if (servicesPage && servicesRevealTargets?.length && !prefersReducedMotion && 'I
     { threshold: 0.12 }
   );
   servicesRevealTargets.forEach((target) => servicesRevealObserver.observe(target));
+}
+
+// ---------- Not-found route diagram ----------
+const routeDiagram = document.querySelector('.route-diagram');
+
+if (routeDiagram) {
+  const routeStart = routeDiagram.querySelector('.route-start');
+  const routeError = routeDiagram.querySelector('.route-error');
+  const routeSvg = routeDiagram.querySelector('.route-wires');
+  const startWire = routeDiagram.querySelector('.route-wire--broken-start');
+  const endWire = routeDiagram.querySelector('.route-wire--broken-end');
+  const routePulse = routeDiagram.querySelector('.route-pulse');
+  const previewLine = routeDiagram.querySelector('.route-preview-line');
+  const previewPulse = routeDiagram.querySelector('.route-preview-pulse');
+  const pathLabel = document.getElementById('requested-path');
+  const routeLinks = [...routeDiagram.querySelectorAll('.route-node-link')];
+  const destinationLinks = [...document.querySelectorAll('[data-route-destination]')];
+
+  if (
+    !(routeStart instanceof HTMLElement)
+    || !(routeError instanceof HTMLElement)
+    || !(routeSvg instanceof SVGSVGElement)
+    || !(startWire instanceof SVGPathElement)
+    || !(endWire instanceof SVGPathElement)
+    || !(routePulse instanceof SVGPathElement)
+    || !(previewLine instanceof SVGPathElement)
+    || !(previewPulse instanceof SVGPathElement)
+    || !(pathLabel instanceof HTMLElement)
+  ) {
+    throw new Error('Not-found route diagram markup is incomplete.');
+  }
+
+  const requestedPath = window.location.pathname || '/';
+  const pathCharacters = Array.from(requestedPath);
+  pathLabel.textContent = pathCharacters.length > 48
+    ? `${pathCharacters.slice(0, 45).join('')}…`
+    : requestedPath;
+  pathLabel.setAttribute('aria-label', requestedPath);
+
+  const destinationNodes = new Map(
+    routeLinks.map((link) => [link.dataset.routeDestination, link])
+  );
+  let hoveredLink = null;
+  let focusedLink = null;
+  let activeDestination = null;
+
+  function centerOf(element, diagramBounds) {
+    const bounds = element.getBoundingClientRect();
+    return {
+      x: bounds.left + bounds.width / 2 - diagramBounds.left,
+      y: bounds.top + bounds.height / 2 - diagramBounds.top,
+      width: bounds.width,
+      height: bounds.height
+    };
+  }
+
+  function edgePoint(from, to) {
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const distance = Math.hypot(dx, dy) || 1;
+    const unitX = dx / distance;
+    const unitY = dy / distance;
+    const fromScale = Math.min(
+      unitX ? from.width / 2 / Math.abs(unitX) : Infinity,
+      unitY ? from.height / 2 / Math.abs(unitY) : Infinity
+    );
+    return {
+      x: from.x + unitX * fromScale,
+      y: from.y + unitY * fromScale
+    };
+  }
+
+  function pathBetween(fromElement, toElement, diagramBounds) {
+    const from = centerOf(fromElement, diagramBounds);
+    const to = centerOf(toElement, diagramBounds);
+    const start = edgePoint(from, to);
+    const end = edgePoint(to, from);
+    return {
+      start,
+      end,
+      direction: {
+        x: (end.x - start.x) / (Math.hypot(end.x - start.x, end.y - start.y) || 1),
+        y: (end.y - start.y) / (Math.hypot(end.x - start.x, end.y - start.y) || 1)
+      }
+    };
+  }
+
+  function setPath(path, start, end) {
+    path.setAttribute('d', `M ${start.x} ${start.y} L ${end.x} ${end.y}`);
+  }
+
+  function updateRouteDiagram() {
+    const bounds = routeDiagram.getBoundingClientRect();
+    const mainPath = pathBetween(routeStart, routeError, bounds);
+    const midpoint = {
+      x: (mainPath.start.x + mainPath.end.x) / 2,
+      y: (mainPath.start.y + mainPath.end.y) / 2
+    };
+    const breakSize = 7;
+    const breakStart = {
+      x: midpoint.x - mainPath.direction.x * breakSize,
+      y: midpoint.y - mainPath.direction.y * breakSize
+    };
+    const breakEnd = {
+      x: midpoint.x + mainPath.direction.x * breakSize,
+      y: midpoint.y + mainPath.direction.y * breakSize
+    };
+
+    routeSvg.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
+    setPath(startWire, mainPath.start, breakStart);
+    setPath(routePulse, mainPath.start, breakStart);
+    setPath(endWire, breakEnd, mainPath.end);
+
+    if (activeDestination) {
+      const target = destinationNodes.get(activeDestination);
+      if (target) {
+        const previewPath = pathBetween(routeStart, target, bounds);
+        setPath(previewLine, previewPath.start, previewPath.end);
+        setPath(previewPulse, previewPath.start, previewPath.end);
+      }
+    }
+  }
+
+  function activateLink(link) {
+    const destination = link?.dataset.routeDestination || null;
+    if (destination === activeDestination) return;
+    activeDestination = destination;
+    routeLinks.forEach((node) => {
+      node.classList.toggle('is-active', node.dataset.routeDestination === destination);
+    });
+    routeDiagram.classList.toggle('is-previewing', Boolean(destination));
+    updateRouteDiagram();
+    if (destination && !prefersReducedMotion) {
+      routeDiagram.classList.remove('is-previewing');
+      window.requestAnimationFrame(() => routeDiagram.classList.add('is-previewing'));
+    }
+  }
+
+  destinationLinks.forEach((link) => {
+    link.addEventListener('pointerenter', () => {
+      hoveredLink = link;
+      activateLink(focusedLink || hoveredLink);
+    });
+    link.addEventListener('pointerleave', () => {
+      hoveredLink = null;
+      activateLink(focusedLink);
+    });
+    link.addEventListener('focus', () => {
+      focusedLink = link;
+      activateLink(focusedLink);
+    });
+    link.addEventListener('blur', () => {
+      focusedLink = null;
+      activateLink(hoveredLink);
+    });
+  });
+
+  updateRouteDiagram();
+  if (!prefersReducedMotion) routeDiagram.classList.add('has-intro-motion');
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(updateRouteDiagram).observe(routeDiagram);
+  } else {
+    window.addEventListener('resize', updateRouteDiagram);
+  }
 }
