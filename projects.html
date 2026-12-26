@@ -1,23 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="projects-page">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects - Muhammad Saad Jamal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0f1c">
+  <title>Flutter App Projects | Muhammad Saad Jamal</title>
   <meta name="description"
-    content="Flutter projects spanning logistics, healthcare, e-commerce, and productivity — built with Clean Architecture and Firebase.">
+    content="Flutter apps by Muhammad Saad Jamal, including an AI healthcare app, a water delivery app and an event registration app with QR tickets.">
   <link rel="canonical" href="https://saadjamal.dev/projects">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Muhammad Saad Jamal">
-  <meta property="og:title" content="Projects - Muhammad Saad Jamal">
+  <meta property="og:title" content="Flutter App Projects | Muhammad Saad Jamal">
   <meta property="og:description"
-    content="Flutter projects spanning logistics, healthcare, e-commerce, and productivity — built with Clean Architecture and Firebase.">
+    content="Flutter apps by Muhammad Saad Jamal, including an AI healthcare app, a water delivery app and an event registration app with QR tickets.">
   <meta property="og:url" content="https://saadjamal.dev/projects">
   <meta property="og:image" content="https://saadjamal.dev/assets/img/og-image.png">
 
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flutter App Projects | Muhammad Saad Jamal">
+  <meta name="twitter:description"
+    content="Flutter apps by Muhammad Saad Jamal, including an AI healthcare app, a water delivery app and an event registration app with QR tickets.">
+  <meta name="twitter:image" content="https://saadjamal.dev/assets/img/og-image.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "url": "https://saadjamal.dev/projects",
+      "author": {
+        "@type": "Person",
+        "name": "Muhammad Saad Jamal"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Doctor Hunt: AI Healthcare App",
+              "description": "A full-stack healthcare app with a Flutter front end, a Node.js/Express server and Firebase. Patients can find doctors, book appointments and get AI symptom guidance."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Drips Water: Water Delivery App",
+              "description": "A water delivery app for customers and admins, built with Clean Architecture."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Eventify: Event Registration App",
+              "description": "An event app where users register and get a QR code ticket."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Task Flow: Task Management App",
+              "description": "A task manager that syncs through Firebase and sends reminders."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Glitz Mart: E-Commerce App",
+              "description": "An online store app built during the Bano Qabil program, using REST APIs and Firebase."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Grade Wise: GPA/CGPA Calculator",
+              "description": "An offline calculator for tracking grades by semester."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Cookify: Recipe App",
+              "description": "A recipe browsing app. It's currently a local demo with a built-in catalogue."
+            }
+          }
+        ]
+      }
+    }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="assets/img/favicon.svg">
@@ -34,65 +119,68 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="projects-page">
 
+  <a class="projects-skip-link" href="#projects-main">Skip to main content</a>
   <header>
     <nav>
       <a href="/" class="logo">SAADJAMAL<span class="dim">.dev</span></a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="site-navigation">
         <li><a href="/">Home</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/services">Services</a></li>
         <li><a href="/projects">Projects</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul>
-      <div class="hamburger">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-      </div>
+      <button class="hamburger" type="button" aria-label="Toggle navigation" aria-controls="site-navigation"
+        aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
     </nav>
   </header>
 
-  <main>
+  <main id="projects-main" tabindex="-1">
 
-    <section style="padding-bottom: 60px;">
+    <section class="projects-section" aria-labelledby="projects-heading">
       <div class="section-head">
         <span class="eyebrow">All Projects</span>
-        <h2>Things I've Built</h2>
-        <p>Seven projects spanning logistics, healthcare, e-commerce, and productivity — each built with an eye toward
-          architecture, not just features.</p>
+        <h1 id="projects-heading">Flutter Projects I've Built</h1>
+        <p>Seven apps across healthcare, delivery, events, shopping, study and everyday tasks. You can download the APK or read the code for each one.</p>
       </div>
 
-      <div class="project-grid">
+      <div class="project-grid project-grid--featured">
 
         <!-- 01 DOCTOR HUNT -->
-        <article class="project-card" id="doctor-hunt">
+        <article class="project-card project-card--featured project-card--doctor" id="doctor-hunt">
+          <button type="button" class="project-image-trigger" aria-label="Open Doctor Hunt screenshots"
+            data-project-name="Doctor Hunt">
+            <img src="assets/img/doctor-hunt-showcase.png"
+              alt="Doctor Hunt app screens: doctor discovery, appointment booking, and pharmacy integration"
+              class="gallery-img" width="1920" height="1080" fetchpriority="high">
+          </button>
           <span class="project-num">// 01</span>
-          <img src="assets/img/doctor-hunt-showcase.png"
-            alt="Doctor Hunt app screens: doctor discovery, appointment booking, and pharmacy integration"
-            class="gallery-img">
-          <h3>Doctor Hunt - AI-Powered Healthcare Platform</h3>
-          <p class="project-desc"> Full-stack healthcare platform combining doctor discovery and transaction-safe
-            appointment booking with AI-powered symptom triage, English/Urdu voice interaction, medical document
-            analysis, and pharmacy features. </p>
+          <h2><span translate="no">Doctor Hunt</span>: AI Healthcare App</h2>
+          <p class="project-desc">A full-stack healthcare app with a Flutter front end, a Node.js/Express server and Firebase. Patients can find doctors, book appointments and get AI symptom guidance.</p>
 
-          <div class="chip-row">
-            <span class="chip">Flutter</span>
-            <span class="chip">Firebase</span>
-            <span class="chip">GetX</span>
-            <span class="chip">Node.js</span>
-            <span class="chip">Qwen AI</span>
-            <span class="chip">REST API</span>
-          </div>
-
-          <p class="spec-label">Engineering</p>
+          <p class="spec-label">Features</p>
           <ul class="spec-list">
-            <li>Firestore transactions for atomic booking, cancellation, and rescheduling</li>
-            <li>Recurring doctor schedules with separate booked-slot occurrence tracking</li>
-            <li>Dedicated Node.js/Express AI backend with Alibaba Cloud Model Studio and Qwen</li>
-            <li>AI symptom triage, specialist routing, and English/Urdu voice interaction</li>
-            <li>Medical document analysis with Cloudinary storage and copy/download workflows</li>
+            <li>Search by specialty; book, cancel and reschedule appointments</li>
+            <li>Double-booking prevention for each time slot</li>
+            <li>AI guidance that recommends a specialist type</li>
+            <li>English/Urdu voice and medical document analysis</li>
+            <li>Images and documents stored in Cloudinary</li>
+          </ul>
+
+          <p class="spec-label">Built with</p>
+          <ul class="tech-list">
+            <li class="chip">Flutter</li>
+            <li class="chip">Firebase</li>
+            <li class="chip">GetX</li>
+            <li class="chip">Node.js</li>
+            <li class="chip">Qwen AI</li>
+            <li class="chip">REST API</li>
           </ul>
 
           <div class="project-links">
@@ -109,31 +197,33 @@
         </article>
 
         <!-- 02 DRIPS WATER -->
-        <article class="project-card" id="drips-water">
+        <article class="project-card project-card--featured project-card--reverse" id="drips-water">
+          <button type="button" class="project-image-trigger" aria-label="Open Drips Water screenshots"
+            data-project-name="Drips Water">
+            <img src="assets/img/drips-water-showcase.png"
+              alt="Drips Water app screens: shop, checkout, order tracking, admin dashboard, and the Drips Assistant chatbot"
+              class="gallery-img" width="1920" height="1080" loading="lazy">
+          </button>
           <span class="project-num">// 02</span>
-          <img src="assets/img/drips-water-showcase.png"
-            alt="Drips Water app screens: shop, checkout, order tracking, admin dashboard, and the Drips Assistant chatbot"
-            class="gallery-img">
-          <h3>Drips Water</h3>
-          <p class="project-desc">Water Delivery &amp; Logistics Ecosystem — full-stack delivery platform with a
-            role-based Admin Dashboard, custom Bento UI, and a 24/7 Dialogflow AI chatbot integrated via REST API
-            webhooks.</p>
+          <h2><span translate="no">Drips Water</span>: Water Delivery App</h2>
+          <p class="project-desc">A water delivery app for customers and admins, built with Clean Architecture.</p>
 
-          <div class="chip-row">
-            <span class="chip">Flutter</span>
-            <span class="chip">Firebase</span>
-            <span class="chip">Dialogflow</span>
-            <span class="chip">REST API</span>
-            <span class="chip">Clean Architecture</span>
-            <span class="chip">Provider</span>
-          </div>
-
-          <p class="spec-label">Engineering</p>
+          <p class="spec-label">Features</p>
           <ul class="spec-list">
-            <li>Firestore-backed RBAC for secure, multi-role access</li>
-            <li>Smooth, responsive UI through lazy-loading and careful memory management</li>
-            <li>Fast data sync via Firestore Snapshots</li>
-            <li>Minimized unnecessary UI rebuilds via Provider's <code>context.select()</code></li>
+            <li>Dashboard with live revenue and delivery progress</li>
+            <li>Custom delivery scheduler</li>
+            <li>Role-based access for admins and customers</li>
+            <li>Dialogflow chatbot for common questions</li>
+          </ul>
+
+          <p class="spec-label">Built with</p>
+          <ul class="tech-list">
+            <li class="chip">Flutter</li>
+            <li class="chip">Firebase</li>
+            <li class="chip">Dialogflow</li>
+            <li class="chip">REST API</li>
+            <li class="chip">Clean Architecture</li>
+            <li class="chip">Provider</li>
           </ul>
 
           <div class="project-links">
@@ -148,61 +238,36 @@
           </div>
         </article>
 
-        <!-- 03 TASK FLOW -->
-        <article class="project-card" id="task-flow">
+        <!-- 03 EVENTIFY -->
+        <article class="project-card project-card--featured" id="eventify">
+          <button type="button" class="project-image-trigger" aria-label="Open Eventify screenshots"
+            data-project-name="Eventify">
+            <img src="assets/img/eventify-showcase.png"
+              alt="Eventify app screens: event registration, bookmarking, and QR ticket generation"
+              class="gallery-img" width="1920" height="1080" loading="lazy">
+          </button>
           <span class="project-num">// 03</span>
-          <img src="assets/img/task-flow-showcase.png" alt="Task Flow app screens: task list, reminders, and sync"
-            class="gallery-img">
-          <h3>Task Flow</h3>
-          <p class="project-desc">Real-Time Productivity System — full productivity app with real-time sync, CRUD,
-            reminders, and notifications, architected for reliable multi-device state.</p>
-
-          <div class="chip-row">
-            <span class="chip">Flutter</span>
-            <span class="chip">Firebase Auth</span>
-            <span class="chip">Firestore</span>
-            <span class="chip">Provider</span>
-            <span class="chip">Clean Architecture</span>
-          </div>
+          <h2><span translate="no">Eventify</span>: Event Registration App</h2>
+          <p class="project-desc">An event app where users register and get a QR code ticket.</p>
 
           <p class="spec-label">Features</p>
           <ul class="spec-list">
-            <li>Cloud-synced task management with reorderable lists</li>
-            <li>Local notifications and reminders</li>
-            <li>Light / dark theming</li>
+            <li>Firebase Authentication</li>
+            <li>Offline-capable local caching with Hive</li>
+            <li>JSON-based QR ticket generation and validation</li>
+          </ul>
+
+          <p class="spec-label">Built with</p>
+          <ul class="tech-list">
+            <li class="chip">Flutter</li>
+            <li class="chip">Firebase Auth</li>
+            <li class="chip">Firestore</li>
+            <li class="chip">Hive</li>
+            <li class="chip">Provider</li>
           </ul>
 
           <div class="project-links">
-            <a href="#https://github.com/DevExplorerr/Task-Flow/releases/download/v1.0.0/task_flow_v1.0.0_release.apk"
-              class="btn-apk" download aria-label="Download Task Flow APK for Android"><svg
-                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" />
-              </svg>Download APK</a>
-            <a href="https://github.com/DevExplorerr/Task-Flow" target="_blank" rel="noopener">GitHub Repo →</a>
-          </div>
-        </article>
-
-        <!-- 04 EVENTIFY -->
-        <article class="project-card" id="eventify">
-          <span class="project-num">// 04</span>
-          <img src="assets/img/eventify-showcase.png"
-            alt="Eventify app screens: event registration, bookmarking, and QR ticket generation" class="gallery-img">
-          <h3>Eventify</h3>
-          <p class="project-desc">Event Registration System — event registration app with Firebase Authentication,
-            Hive-based bookmarking, and QR-code ticket generation, backed by real-time Firestore sync.</p>
-
-          <div class="chip-row">
-            <span class="chip">Flutter</span>
-            <span class="chip">Firebase Auth</span>
-            <span class="chip">Firestore</span>
-            <span class="chip">Hive</span>
-            <span class="chip">Provider</span>
-          </div>
-
-          <div class="project-links">
-            <a href="https://github.com/DevExplorerr/Internship-Pakistan/releases/download/v1.0.0/eventify-v1.0.0.apk"
+            <a href="https://github.com/DevExplorerr/Internship-Pakistan/releases/download/eventify-v1.0.0/eventify-v1.0.0.apk"
               class="btn-apk" download aria-label="Download Eventify APK for Android"><svg
                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -214,49 +279,113 @@
           </div>
         </article>
 
-        <!-- 05 E-COMMERCE APP -->
-        <article class="project-card" id="e-commerce">
-          <span class="project-num">// 05</span>
-          <img src="assets/img/glitz-mart-showcase.png"
-            alt="E-Commerce App screens: product browsing, categories, and cart" class="gallery-img">
-          <h3>Glitz Mart</h3>
-          <p class="project-desc">Built during the Bano Qabil program — a fully functional online store integrated with
-            RESTful APIs and Firebase, featuring category navigation, personalized greetings, and cart management.</p>
+      </div>
 
-          <div class="chip-row">
-            <span class="chip">Flutter</span>
-            <span class="chip">GetX</span>
-            <span class="chip">Firebase</span>
-            <span class="chip">REST API</span>
-          </div>
+      <h2 class="more-projects-heading" id="more-projects">More Projects</h2>
+      <div class="project-grid project-grid--more" aria-labelledby="more-projects">
+        <!-- 04 TASK FLOW -->
+        <article class="project-card project-card--compact" id="task-flow">
+          <button type="button" class="project-image-trigger" aria-label="Open Task Flow screenshots"
+            data-project-name="Task Flow">
+            <img src="assets/img/task-flow-showcase.png" alt="Task Flow app screens: task list, reminders, and sync"
+              class="gallery-img" width="1920" height="1080" loading="lazy">
+          </button>
+          <span class="project-num">// 04</span>
+          <h3><span translate="no">Task Flow</span>: Task Management App</h3>
+          <p class="project-desc">A task manager that syncs through Firebase and sends reminders.</p>
+
+          <p class="spec-label">Features</p>
+          <ul class="spec-list">
+            <li>Create, edit and delete tasks with cloud sync</li>
+            <li>Local notifications and reminders</li>
+            <li>Light and dark themes</li>
+          </ul>
+
+          <p class="spec-label">Built with</p>
+          <ul class="tech-list">
+            <li class="chip">Flutter</li>
+            <li class="chip">Firebase Auth</li>
+            <li class="chip">Firestore</li>
+            <li class="chip">Provider</li>
+            <li class="chip">Clean Architecture</li>
+          </ul>
 
           <div class="project-links">
-            <a href="https://github.com/DevExplorerr/Internship-Pakistan/releases/download/eventify-v1.0.0/eventify-v1.0.0.apk"
+            <a href="https://github.com/DevExplorerr/Task-Flow/releases/download/v1.0.0/task_flow_v1.0.0_release.apk"
+              class="btn-apk" download aria-label="Download Task Flow APK for Android"><svg
+                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" />
+              </svg>Download APK</a>
+            <a href="https://github.com/DevExplorerr/Task-Flow" target="_blank" rel="noopener">GitHub Repo →</a>
+          </div>
+        </article>
+
+        <!-- 05 E-COMMERCE APP -->
+        <article class="project-card project-card--compact" id="e-commerce">
+          <button type="button" class="project-image-trigger" aria-label="Open Glitz Mart screenshots"
+            data-project-name="Glitz Mart">
+            <img src="assets/img/glitz-mart-showcase.png"
+              alt="Glitz Mart app screens: product browsing, categories, and cart" class="gallery-img" width="1920"
+              height="1080" loading="lazy">
+          </button>
+          <span class="project-num">// 05</span>
+          <h3><span translate="no">Glitz Mart</span>: E-Commerce App</h3>
+          <p class="project-desc">An online store app built during the Bano Qabil program, using REST APIs and Firebase.</p>
+
+          <p class="spec-label">Features</p>
+          <ul class="spec-list">
+            <li>Category browsing</li>
+            <li>Cart management</li>
+            <li>Personalized greetings</li>
+          </ul>
+
+          <p class="spec-label">Built with</p>
+          <ul class="tech-list">
+            <li class="chip">Flutter</li>
+            <li class="chip">GetX</li>
+            <li class="chip">Firebase</li>
+            <li class="chip">REST API</li>
+          </ul>
+
+          <div class="project-links">
+            <a href="https://github.com/DevExplorerr/Glitz-Mart/releases/download/v1.0.0/glitz-mart-v1.0.0.apk"
               class="btn-apk" download aria-label="Download Glitz Mart APK for Android"><svg
                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 aria-hidden="true">
                 <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" />
               </svg>Download APK</a>
-            <a href="https://github.com/DevExplorerr/E-Commerce-Application" target="_blank" rel="noopener">GitHub Repo
-              →</a>
+            <a href="https://github.com/DevExplorerr/Glitz-Mart" target="_blank" rel="noopener">GitHub Repo →</a>
           </div>
         </article>
 
         <!-- 06 GRADE WISE -->
-        <article class="project-card" id="grade-wise">
+        <article class="project-card project-card--compact" id="grade-wise">
+          <button type="button" class="project-image-trigger" aria-label="Open Grade Wise screenshots"
+            data-project-name="Grade Wise">
+            <img src="assets/img/grade-wise-showcase.png"
+              alt="Grade Wise app screens: GPA calculator, semester management, and grade preview"
+              class="gallery-img" width="1920" height="1080" loading="lazy">
+          </button>
           <span class="project-num">// 06</span>
-          <img src="assets/img/grade-wise-showcase.png"
-            alt="Grade Wise app screens: GPA calculator, semester management, and grade preview" class="gallery-img">
-          <h3>Grade Wise</h3>
-          <p class="project-desc">GPA/CGPA Academic Calculator — an offline-first tracker with semester management,
-            light/dark mode, and real-time grade preview.</p>
+          <h3><span translate="no">Grade Wise</span>: GPA/CGPA Calculator</h3>
+          <p class="project-desc">An offline calculator for tracking grades by semester.</p>
 
-          <div class="chip-row">
-            <span class="chip">Flutter</span>
-            <span class="chip">GetX</span>
-            <span class="chip">GetStorage</span>
-          </div>
+          <p class="spec-label">Features</p>
+          <ul class="spec-list">
+            <li>Semester management</li>
+            <li>Live grade preview</li>
+            <li>Light and dark modes</li>
+          </ul>
+
+          <p class="spec-label">Built with</p>
+          <ul class="tech-list">
+            <li class="chip">Flutter</li>
+            <li class="chip">GetX</li>
+            <li class="chip">GetStorage</li>
+          </ul>
 
           <div class="project-links">
             <a href="https://github.com/DevExplorerr/Grade-Wise-App/releases/download/v1.0.0/gradewise-v1.0.0.apk"
@@ -271,30 +400,31 @@
         </article>
 
         <!-- 07 COOKIFY -->
-        <article class="project-card" id="cookify">
+        <article class="project-card project-card--compact" id="cookify">
+          <button type="button" class="project-image-trigger" aria-label="Open Cookify screenshots"
+            data-project-name="Cookify">
+            <img src="assets/img/cookify-showcase.png"
+              alt="Cookify app screens: splash, home with category tabs, recipe search, favorites, and recipe details with ingredients and procedure"
+              class="gallery-img" width="1920" height="1080" loading="lazy">
+          </button>
           <span class="project-num">// 07</span>
-          <img src="assets/img/cookify-showcase.png"
-            alt="Cookify app screens: splash, home with category tabs, recipe search, favorites, and recipe details with ingredients and procedure"
-            class="gallery-img">
-          <h3>Cookify</h3>
-          <p class="project-desc">Recipe Browsing App — a clean, mobile-first Flutter app for discovering recipes,
-            reading
-            step-by-step cooking instructions, and saving favorites. Currently a local demo with a bundled catalogue.
-          </p>
-
-          <div class="chip-row">
-            <span class="chip">Flutter</span>
-            <span class="chip">Dart</span>
-            <span class="chip">Provider</span>
-            <span class="chip">Google Fonts</span>
-          </div>
+          <h3><span translate="no">Cookify</span>: Recipe App</h3>
+          <p class="project-desc">A recipe browsing app. It's currently a local demo with a built-in catalogue.</p>
 
           <p class="spec-label">Features</p>
           <ul class="spec-list">
-            <li>20 sample recipes across Italian, Chinese, Pakistani, and Asian categories</li>
-            <li>Title search with empty-state and no-results handling</li>
-            <li>Recipe details with an ingredients / procedure toggle</li>
-            <li>Favorites managed with Provider, with an empty state and saved-recipe grid</li>
+            <li>20 sample recipes in Italian, Chinese, Pakistani and Asian categories</li>
+            <li>Search by title</li>
+            <li>Ingredients and procedure views</li>
+            <li>Saved favorites</li>
+          </ul>
+
+          <p class="spec-label">Built with</p>
+          <ul class="tech-list">
+            <li class="chip">Flutter</li>
+            <li class="chip">Dart</li>
+            <li class="chip">Provider</li>
+            <li class="chip">Google Fonts</li>
           </ul>
 
           <div class="project-links">
@@ -312,6 +442,18 @@
       </div>
     </section>
   </main>
+
+  <dialog class="project-image-dialog" aria-labelledby="project-image-dialog-title">
+    <div class="project-image-dialog__panel">
+      <div class="project-image-dialog__header">
+        <h2 id="project-image-dialog-title">Image preview</h2>
+        <button class="project-image-dialog__close" type="button" aria-label="Close image preview">Close</button>
+      </div>
+      <div class="project-image-dialog__scroll" tabindex="0" aria-label="Scroll image preview">
+        <img class="project-image-dialog__image" src="" alt="">
+      </div>
+    </div>
+  </dialog>
 
   <footer>
     <div class="footer-inner">
@@ -340,6 +482,71 @@
   </footer>
 
   <script src="script.js"></script>
+  <script>
+    const projectsPage = document.querySelector('body.projects-page');
+
+    if (projectsPage) {
+      const projectCards = projectsPage.querySelectorAll('.project-card');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        projectsPage.classList.add('projects-reveal-ready');
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        projectCards.forEach((card) => revealObserver.observe(card));
+      } else {
+        projectCards.forEach((card) => card.classList.add('revealed'));
+      }
+
+      const dialog = projectsPage.querySelector('.project-image-dialog');
+      const dialogTitle = projectsPage.querySelector('#project-image-dialog-title');
+      const dialogImage = projectsPage.querySelector('.project-image-dialog__image');
+      const closeButton = projectsPage.querySelector('.project-image-dialog__close');
+      const pageRoot = document.documentElement;
+      let activeTrigger = null;
+
+      projectsPage.querySelectorAll('.project-image-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const sourceImage = trigger.querySelector('img');
+          activeTrigger = trigger;
+          dialogTitle.textContent = `${trigger.dataset.projectName} screenshots`;
+          dialogImage.src = sourceImage.currentSrc || sourceImage.src;
+          dialogImage.alt = sourceImage.alt;
+          dialog.showModal();
+          pageRoot.classList.add('project-dialog-open');
+          closeButton.focus({ preventScroll: true });
+        });
+      });
+
+      closeButton.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        if (dialog.open) return;
+        pageRoot.classList.remove('project-dialog-open');
+        if (activeTrigger && activeTrigger.isConnected) {
+          activeTrigger.focus({ preventScroll: true });
+        }
+        activeTrigger = null;
+      });
+    }
+  </script>
 </body>
 
 </html>
