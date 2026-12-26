@@ -315,6 +315,7 @@ section {
   padding: 0 28px;
 }
 
+.section-head h1,
 .section-head h2 {
   font-size: clamp(1.8rem, 3.5vw, 2.6rem);
   margin-top: 10px;

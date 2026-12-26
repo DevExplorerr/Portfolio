@@ -10,7 +10,7 @@ Muhammad Saad Jamal is a Flutter developer and student with internship and freel
 - [About](https://saadjamal.dev/about): Background and experience
 - [Services](https://saadjamal.dev/services): Flutter development services
 - [Projects](https://saadjamal.dev/projects): Seven apps across healthcare, delivery, events, shopping, study and everyday tasks. You can download the APK or read the code for each one.
-- [Contact](https://saadjamal.dev/contact): How to get in touch
+- [Contact](https://saadjamal.dev/contact): Email, LinkedIn, GitHub and contact form
 
 ## Projects
 
