@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0f1c">
   <title>Muhammad Saad Jamal | Flutter Developer in Karachi</title>
   <meta name="description"
     content="Muhammad Saad Jamal is a Flutter developer in Karachi building mobile apps with Firebase, Node.js and AI features. View projects, experience and resume.">
@@ -55,25 +56,27 @@
 
 <body>
 
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <header>
     <nav>
       <a href="/" class="logo">SAADJAMAL<span class="dim">.dev</span></a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="site-navigation">
         <li><a href="/">Home</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/services">Services</a></li>
         <li><a href="/projects">Projects</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul>
-      <div class="hamburger">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-      </div>
+      <button class="hamburger" type="button" aria-label="Toggle navigation" aria-controls="site-navigation" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">

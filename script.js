@@ -3,22 +3,154 @@ const hamburger = document.querySelector('.hamburger');
 const navLinks = document.querySelector('.nav-links');
 
 if (hamburger && navLinks) {
+  const closeNavigation = () => {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('nav-active');
+    hamburger.setAttribute('aria-expanded', 'false');
+  };
+
   hamburger.addEventListener('click', () => {
     const isExpanded = hamburger.classList.toggle('active');
     navLinks.classList.toggle('nav-active', isExpanded);
-    if (hamburger instanceof HTMLButtonElement) {
-      hamburger.setAttribute('aria-expanded', String(isExpanded));
-    }
+    hamburger.setAttribute('aria-expanded', String(isExpanded));
   });
 
   navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      navLinks.classList.remove('nav-active');
-      if (hamburger instanceof HTMLButtonElement) {
-        hamburger.setAttribute('aria-expanded', 'false');
-      }
+    link.addEventListener('click', closeNavigation);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navLinks.classList.contains('nav-active')) {
+      closeNavigation();
+      hamburger.focus();
+    }
+  });
+
+  const mobileNavigation = window.matchMedia('(max-width: 768px)');
+  const handleNavigationBreakpoint = (event) => {
+    if (!event.matches) closeNavigation();
+  };
+  if (typeof mobileNavigation.addEventListener === 'function') {
+    mobileNavigation.addEventListener('change', handleNavigationBreakpoint);
+  } else {
+    mobileNavigation.addListener(handleNavigationBreakpoint);
+  }
+}
+
+// ---------- Contact form ----------
+const contactForm = document.querySelector('.contact-form');
+
+if (contactForm instanceof HTMLFormElement) {
+  const fields = [
+    {
+      input: contactForm.elements.namedItem('name'),
+      error: document.getElementById('name-error'),
+      message: 'Enter your name.'
+    },
+    {
+      input: contactForm.elements.namedItem('email'),
+      error: document.getElementById('email-error'),
+      message: 'Enter a valid email, like you@example.com.'
+    },
+    {
+      input: contactForm.elements.namedItem('message'),
+      error: document.getElementById('message-error'),
+      message: 'Enter a message.'
+    }
+  ];
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const status = contactForm.querySelector('.form-status');
+  const emailValidator = document.createElement('input');
+  emailValidator.type = 'email';
+
+  if (
+    fields.some((field) => !(field.input instanceof HTMLInputElement || field.input instanceof HTMLTextAreaElement)
+      || !(field.error instanceof HTMLElement))
+    || !(submitButton instanceof HTMLButtonElement)
+    || !(status instanceof HTMLElement)
+  ) {
+    throw new Error('Contact form markup is incomplete.');
+  }
+
+  contactForm.noValidate = true;
+
+  function getErrorMessage(field) {
+    const value = field.input.value.trim();
+    if (!value) return field.message;
+    if (field.input.name === 'email') {
+      emailValidator.value = value;
+      if (emailValidator.validity.typeMismatch) return field.message;
+    }
+    return '';
+  }
+
+  function updateFieldError(field) {
+    const message = getErrorMessage(field);
+    field.error.textContent = message;
+    field.error.hidden = !message;
+    if (message) {
+      field.input.setAttribute('aria-invalid', 'true');
+    } else {
+      field.input.removeAttribute('aria-invalid');
+    }
+    return Boolean(message);
+  }
+
+  fields.forEach((field) => {
+    field.input.addEventListener('input', () => {
+      if (!field.error.hidden) updateFieldError(field);
+      status.textContent = '';
+      delete status.dataset.state;
     });
+  });
+
+  contactForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    status.textContent = '';
+    delete status.dataset.state;
+
+    const invalidFields = fields.filter((field) => updateFieldError(field));
+    if (invalidFields.length) {
+      invalidFields[0].input.focus();
+      return;
+    }
+
+    const originalButtonText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending…';
+    contactForm.setAttribute('aria-busy', 'true');
+
+    try {
+      const formData = new FormData(contactForm);
+      fields.forEach((field) => formData.set(field.input.name, field.input.value.trim()));
+
+      const response = await fetch(contactForm.action, {
+        method: contactForm.method,
+        body: formData,
+        headers: { Accept: 'application/json' }
+      });
+      const result = await response.json();
+
+      if (!response.ok || result.success !== true) {
+        throw new Error('Web3Forms rejected the submission.');
+      }
+
+      contactForm.reset();
+      fields.forEach((field) => {
+        field.error.textContent = '';
+        field.error.hidden = true;
+        field.input.removeAttribute('aria-invalid');
+      });
+      status.textContent = 'Thanks, your message was sent. I’ll reply by email.';
+      status.dataset.state = 'success';
+    } catch {
+      status.textContent = 'Your message didn’t send. Try again, or email hello@saadjamal.dev.';
+      status.dataset.state = 'error';
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalButtonText;
+      contactForm.removeAttribute('aria-busy');
+    }
   });
 }
 
