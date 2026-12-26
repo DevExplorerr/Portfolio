@@ -4,14 +4,20 @@ const navLinks = document.querySelector('.nav-links');
 
 if (hamburger && navLinks) {
   hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navLinks.classList.toggle('nav-active');
+    const isExpanded = hamburger.classList.toggle('active');
+    navLinks.classList.toggle('nav-active', isExpanded);
+    if (hamburger instanceof HTMLButtonElement) {
+      hamburger.setAttribute('aria-expanded', String(isExpanded));
+    }
   });
 
   navLinks.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       hamburger.classList.remove('active');
       navLinks.classList.remove('nav-active');
+      if (hamburger instanceof HTMLButtonElement) {
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
     });
   });
 }
@@ -237,3 +243,22 @@ window.addEventListener('pageshow', (event) => {
     document.body.classList.remove('fade-out');
   }
 });
+
+const servicesPage = document.querySelector('.services-page');
+const servicesRevealTargets = servicesPage?.querySelectorAll('.services-reveal-target');
+
+if (servicesPage && servicesRevealTargets?.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+  servicesPage.classList.add('services-reveal-ready');
+  const servicesRevealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  servicesRevealTargets.forEach((target) => servicesRevealObserver.observe(target));
+}
